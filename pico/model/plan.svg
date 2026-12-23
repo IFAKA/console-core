@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408.0" height="704.0" font-family="Helvetica" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="40.0" y="40.0" width="1328.0" height="624.0" rx="10" fill="#e8e8ea" stroke="#333"/>
+<rect x="40.0" y="88.0" width="272.0" height="528.0" rx="30" fill="none" stroke="#999" stroke-dasharray="6"/>
+<rect x="1096.0" y="88.0" width="272.0" height="528.0" rx="30" fill="none" stroke="#999" stroke-dasharray="6"/>
+<rect x="532.16" y="197.12" width="391.68000000000006" height="293.76" fill="#7aa7e0" stroke="#333"/>
+<text x="704.0" y="344.0" text-anchor="middle">320x240 screen 49x37 mm</text>
+<circle cx="200.0" cy="168.0" r="328.0" fill="none" stroke="#c33" stroke-dasharray="4"/>
+<circle cx="200.0" cy="168.0" r="60.0" fill="#222"/><text x="200.0" y="172.0" fill="#fff" text-anchor="middle">L stick</text>
+<circle cx="1208.0" cy="528.0" r="328.0" fill="none" stroke="#c33" stroke-dasharray="4"/>
+<circle cx="1208.0" cy="528.0" r="60.0" fill="#222"/><text x="1208.0" y="532.0" fill="#fff" text-anchor="middle">R stick</text>
+<rect x="88.0" y="388.0" width="224.0" height="56.0" fill="#d55"/><rect x="172.0" y="304.0" width="56.0" height="224.0" fill="#d55"/>
+<circle cx="1128.0" cy="280.0" r="33.6" fill="#d55"/><text x="1128.0" y="284.0" text-anchor="middle">X</text>
+<circle cx="1288.0" cy="280.0" r="33.6" fill="#d55"/><text x="1288.0" y="284.0" text-anchor="middle">B</text>
+<circle cx="1208.0" cy="360.0" r="33.6" fill="#d55"/><text x="1208.0" y="364.0" text-anchor="middle">A</text>
+<circle cx="1208.0" cy="200.0" r="33.6" fill="#d55"/><text x="1208.0" y="204.0" text-anchor="middle">Y</text>
+<circle cx="376.0" cy="216.0" r="33.6" fill="#d55"/><text x="376.0" y="220.0" text-anchor="middle">SELECT</text>
+<circle cx="1032.0" cy="216.0" r="33.6" fill="#d55"/><text x="1032.0" y="220.0" text-anchor="middle">START</text>
+<circle cx="704.0" cy="600.0" r="33.6" fill="#d55"/><text x="704.0" y="604.0" text-anchor="middle">HOME</text>
+<rect x="104.0" y="28.0" width="288.0" height="64.0" fill="#d55"/><text x="248.0" y="64.0" text-anchor="middle">L (top edge)</text>
+<rect x="1016.0" y="28.0" width="288.0" height="64.0" fill="#d55"/><text x="1160.0" y="64.0" text-anchor="middle">R (top edge)</text>
+<rect x="112.0" y="88.0" width="128.0" height="80.0" fill="none" stroke="#d55" stroke-dasharray="5"/><text x="176.0" y="132.0" text-anchor="middle">LT (back)</text>
+<rect x="1168.0" y="88.0" width="128.0" height="80.0" fill="none" stroke="#d55" stroke-dasharray="5"/><text x="1232.0" y="132.0" text-anchor="middle">RT (back)</text>
+<text x="40" y="24">166 x 78 mm, plan view. red dashes: 41 mm thumb radius around each stick; grey dashes: rear grips</text></svg>

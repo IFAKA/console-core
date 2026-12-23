@@ -1,0 +1,37 @@
+# build outputs (see Makefile): every binary goes to build/
+/build
+/build.noindex/
+build-web/
+build-pico/
+*.elf
+frame.ppm
+
+# player save slots written by the hosts
+/saves/
+
+# the rendered album (album.sh)
+/soundtrack/
+
+.DS_Store
+hw/case/.venv/
+.opt/
+
+# the KYAN album (games/kyan/landfall.sh)
+/soundtrack-kyan/
+
+# added for publishing
+node_modules/
+.venv*/
+venv/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+build/
+out/
+target/
+.open-next/
+.wrangler/
+*.log
+.DS_Store

@@ -1,0 +1,38 @@
+; lcd8080.pio - the screen's 8-bit 8080 write bus. Pins: out = D0..D7, side-set = WR (the data is taken on WR's rising edge).
+; pixel: a 16-bit colour written to the FIFO (a 16-bit DMA write fills both halves of the word) leaves as its high byte, then its low byte.
+; single: one control byte (the top 8 bits of the word); the host jumps here with pio_sm_exec, and the program falls back to pixel.
+; At 5.5 clocks of 150 MHz a bit: a write cycle (falling edge to falling edge) 73 ns, WR low and high 37 ns each, against the panel's
+; 66 / 15 / 15 ns (DM-TFT28-334 datasheet, 7.1); a pixel takes 5 cycles, 183 ns.
+.program lcd8080
+.side_set 1
+
+public single:
+    pull          side 1
+    out pins, 8   side 0
+    nop           side 1
+    jmp pixel     side 1
+.wrap_target
+public pixel:
+    pull          side 1
+    out pins, 8   side 0
+    nop           side 1
+    out pins, 8   side 0
+    nop           side 1
+.wrap
+
+% c-sdk {
+static inline void lcd8080_program_init(PIO pio, uint sm, uint offset, uint d0, uint wr, float div)
+{
+    for (uint i = 0; i < 8; i++) pio_gpio_init(pio, d0 + i);
+    pio_gpio_init(pio, wr);
+    pio_sm_set_consecutive_pindirs(pio, sm, d0, 8, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, wr, 1, true);
+    pio_sm_config c = lcd8080_program_get_default_config(offset);
+    sm_config_set_out_pins(&c, d0, 8);
+    sm_config_set_sideset_pins(&c, wr);
+    sm_config_set_out_shift(&c, false, false, 32);        /* high bits first, no autopull: `pull` fetches each word */
+    sm_config_set_clkdiv(&c, div);
+    pio_sm_init(pio, sm, offset + lcd8080_offset_pixel, &c);   /* idle at the pixel loop's pull: lcd_idle() waits for exactly that pc, so the first command would wait forever from `single` */
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}

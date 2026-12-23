@@ -1,0 +1,38 @@
+; i2s_out.pio - I2S, 16 bits a channel (32 bit clocks a frame), for a PCM5102A DAC. Out pin = DATA; side-set = BCK (base pin) and LRCK (base + 1).
+; Each FIFO word is one frame: the HIGH half is the RIGHT channel and the LOW half the LEFT (so the int16 pair L, R in memory is one word).
+; The word leaves MSB first; LRCK is high for the right half and changes one clock before that half's first bit (I2S timing).
+; Clock: 2 PIO cycles a bit, so the state machine runs at 64 x the sample rate (pico/i2s_sim.py decodes this very text and checks L / R).
+.program i2s_out
+.side_set 2
+
+; side-set bits: 1 = LRCK, 0 = BCK
+bitloop1:
+    out pins, 1       side 0b10
+    jmp x--, bitloop1 side 0b11
+    out pins, 1       side 0b00
+    set x, 14         side 0b01
+bitloop0:
+    out pins, 1       side 0b00
+    jmp x--, bitloop0 side 0b01
+    out pins, 1       side 0b10
+public entry_point:
+    set x, 14         side 0b11
+
+% c-sdk {
+static inline void i2s_out_program_init(PIO pio, uint sm, uint offset, uint data, uint bck, float div)
+{
+    pio_gpio_init(pio, data);
+    pio_gpio_init(pio, bck);
+    pio_gpio_init(pio, bck + 1);
+    pio_sm_set_consecutive_pindirs(pio, sm, data, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, bck, 2, true);
+    pio_sm_config c = i2s_out_program_get_default_config(offset);
+    sm_config_set_out_pins(&c, data, 1);
+    sm_config_set_sideset_pins(&c, bck);
+    sm_config_set_out_shift(&c, false, true, 32);         /* MSB first, autopull at 32 bits */
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);
+    sm_config_set_clkdiv(&c, div);
+    pio_sm_init(pio, sm, offset + i2s_out_offset_entry_point, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}
